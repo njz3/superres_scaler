@@ -56,7 +56,7 @@ Légende : ✅ fait et vérifié · 🔄 en cours · ⏳ à faire · ⚠️ fait
 | 45 | 24/11 | Faire une release 0.4.5 et demander à Image borne de la déployer | ⚠️ 0.4.5 (`76f9e22` + numéro de version) : `--virtual-modes` juste en session 0 et accents de la sortie redirigée, 512x384 et 1024x384 à 60 Hz dans les modes par défaut ; exe dépendant de .NET 8 + `Shaders/`, 7,4 Mo ; 223 tests, auto-test sur une copie (normal, 1809 simulé, plein écran) ; déploiement demandé à Image borne |
 | 46 | 24/11 | Pourquoi une ligne vide en tête du fichier ? Puis : la retirer | ⚠️ elle sert dans une console (cmd n'attend pas un exe fenêtré et réaffiche son invite avant le texte), pas dans un fichier ou un tube : retirée des sorties redirigées, gardée pour la console ; `> fichier` commence par le BOM puis « Modes de … » ; 223 tests ; pas dans la 0.4.5 ; commité et poussé le 24/11 |
 | 47 | 24/11 | Faire une release 0.4.6 et demander à Image borne de la déployer | ⚠️ posée sur Racecab2 (« started on .NET 8.0.30 », accents et état en session 0 vérifiés par WinRM), Racecab1 à suivre ; 0.4.6 (`6485c67` + numéro de version) : comme la 0.4.5, sans la ligne vide en tête des sorties redirigées ; exe dépendant de .NET 8 + `Shaders/`, 7,4 Mo ; 223 tests, auto-test sur une copie (normal, 1809 simulé, plein écran) ; à poser à la place de la 0.4.5 si elle ne l'est pas encore ; `57a5d93` |
-| 48 | 22/12 | Publier une release sur GitHub, pour que le script de mise à jour de l'image des bornes la trouve | 🔄 0.4.7 : option `--version` (une ligne, code 0, rien n'est démarré ni écrit) ; numéro de version commité avant la compilation, pour que le nom de l'archive, le tag et l'exe désignent le même commit ; 224 tests |
+| 48 | 22/12 | Publier une release sur GitHub, pour que le script de mise à jour de l'image des bornes la trouve | ✅ 0.4.7 publiée (tag `v0.4.7-20261222-g38d9928`, « Latest »), SHA-256 affiché par GitHub égal à celui du fichier local ; pas encore posée sur une borne ; contenu : option `--version` (une ligne, code 0, rien n'est démarré ni écrit) ; numéro de version commité avant la compilation, pour que le nom de l'archive, le tag et l'exe désignent le même commit ; 224 tests |
 
 ## Releases
 
@@ -77,6 +77,7 @@ Archives dans `E:\Arcade\emulateurs\dev\release`, nommées
 | 23/11 | 0.4.4 | `a63d18d` + numéro de version | dépend du .NET 8 Desktop Runtime (ou plus récent), sur ce PC dans `emulateurseleases` (`superres-scaler-0.4.4-20261123-ga63d18d-njz3-windows-x64.zip`) | exe, `Shaders/` | 7,4 Mo | 221/221 tests ; auto-test sur une copie sous .NET 8.0.34, écran virtuel présent : 63/63, 53 + 1 SKIP en mode 1809 simulé (trois fois de suite, après un premier passage en échec, voir le journal), 65/65 avec le plein écran ; SHA-256 de l'exe `447FFB71526C5FC1A88B09A9C908F2D7BEDC57276A0F4F69A64C9FFCFE70C8E6` |
 | 24/11 | 0.4.5 | `76f9e22` + numéro de version | dépend du .NET 8 Desktop Runtime (ou plus récent), sur ce PC dans `emulateurseleases` (`superres-scaler-0.4.5-20261124-g76f9e22-njz3-windows-x64.zip`) | exe, `Shaders/` | 7,4 Mo | 223/223 tests ; auto-test sur une copie sous .NET 8.0.34 : 63/63, 53 + 1 SKIP en mode 1809 simulé (trois fois de suite, après un premier passage en échec), 65/65 avec le plein écran ; SHA-256 de l'exe `064A46BEE7A8566F242849862C32997D082DD803468CCFACF0A5C43611A06885` |
 | 24/11 | 0.4.6 | `6485c67` + numéro de version | dépend du .NET 8 Desktop Runtime (ou plus récent), sur ce PC dans `emulateurs\releases` (`superres-scaler-0.4.6-20261124-g6485c67-njz3-windows-x64.zip`) | exe, `Shaders/` | 7,4 Mo | 223/223 tests ; auto-test sur une copie sous .NET 8.0.34 : 63/63, 53 + 1 SKIP en mode 1809 simulé (dès le premier passage), 65/65 avec le plein écran ; SHA-256 de l'exe `8021117959E777E5FFE0AF5127CD7CB9C8E8653126F75530DF0D335DE71461B4` |
+| 22/12 | 0.4.7 | `38d9928` (numéro de version compris) | dépend du .NET 8 Desktop Runtime (ou plus récent), sur GitHub et dans le dossier local des releases (`superres-scaler-0.4.7-20261222-g38d9928-njz3-windows-x64.zip`) | exe, `Shaders/` | 7,4 Mo | 224/224 tests ; auto-test sur une copie, un seul écran branché : 59/59, 49 + 1 SKIP en mode 1809 simulé, 61/61 avec le plein écran ; aucun chemin de compilation local dans l'exe ; SHA-256 du zip `002c8c5d6b04ec8967b043e74f6dd2155ad9c559494d487b918557bf8bafc473`, de l'exe `c265a3bd271673ca6fe4dc237789296adf8e8975afd5cce01558f6d883820173` |
 
 Le 13/11, cette version de test a connu quatre archives :
 - une archive autonome de 50,6 Mo (`a2c6933`), celle qu'Image borne a essayée sur Racecab1 ;
@@ -433,3 +434,12 @@ dossier déplié du même nom) et son `RELEASE.txt` annonce « rien à installer
 - Sous la 0.4.4, avant la pose : en 1024x384 à 60 Hz (mode ajouté par `--virtual-add`), FnF et Batman tournent à
   59,8-59,9 images/s, contre 57,5 à 57,5 Hz.
 - Racecab1 : 0.4.6 et 1024x384@60 après sa série d'essais en cours.
+
+### Première release sur GitHub (0.4.7, demande 48)
+- Ordre suivi : numéro de version commité, compilation depuis ce commit, auto-tests, push, tag, release, puis comparaison
+  du SHA-256. Jusqu'à la 0.4.6, le numéro était commité après la compilation : l'archive nommée `g6485c67` cite un commit
+  qui porte encore 0.4.5.
+- Une archive publiée n'est jamais remplacée ni supprimée : son SHA-256 et son adresse sont inscrits dans les images des
+  bornes. Un nouveau build prend un nouveau nom.
+- À ne pas toucher lors d'une mise à jour : `settings.json`, `SuperResScaler.log` et les shaders ajoutés dans `Shaders/`.
+- L'auto-test fait quatre vérifications par écran branché : 59 avec un écran, 63 avec deux.
