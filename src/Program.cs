@@ -10,6 +10,10 @@ namespace SuperResScaler;
 
 internal static class Program
 {
+    /// <summary>--version: one line for update scripts, answered before any setting, log or window.</summary>
+    internal static string VersionLine
+        => $"SuperResScaler {typeof(Program).Assembly.GetName().Version?.ToString(3)} ({(Environment.Is64BitProcess ? 64 : 32)}-bit)";
+
     [STAThread]
     private static int Main(string[] args)
     {
@@ -28,6 +32,11 @@ internal static class Program
         if (cli.Help)
         {
             ShowText(CommandLineOptions.Usage, error: false);
+            return 0;
+        }
+        if (cli.Version)
+        {
+            ShowText(VersionLine, error: false);
             return 0;
         }
         if (cli.ListModes)

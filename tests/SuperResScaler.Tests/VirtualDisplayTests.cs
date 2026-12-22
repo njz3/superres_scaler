@@ -255,6 +255,15 @@ public class VirtualDisplayTests
     }
 
     [Fact]
+    public void AnswersVersionInOneLine()
+    {
+        Assert.True(CommandLineOptions.Parse(["--version"]).Version);
+        Assert.False(CommandLineOptions.Parse([]).Version);
+        Assert.Matches(@"^SuperResScaler \d+\.\d+\.\d+ \((64|32)-bit\)$", Program.VersionLine);
+        Assert.Throws<ArgumentException>(() => CommandLineOptions.Parse(["--versions"]));
+    }
+
+    [Fact]
     public void ParsesTheVirtualDisplayCommands()
     {
         var add = CommandLineOptions.Parse(["--virtual-add", "1024x384@57.5"]);

@@ -209,7 +209,7 @@ miroir, etc.
   de l'utilisateur : `--virtual-modes` y donne l'état du périphérique (créé, en erreur, absent),
   mais pas s'il est affiché.
 
-Le texte de `--help`, `--list-modes` et `--virtual-modes` redirigé est écrit comme son lecteur le
+Le texte de `--help`, `--version`, `--list-modes` et `--virtual-modes` redirigé est écrit comme son lecteur le
 décode : un nouveau fichier (`> modes.txt`) en UTF-8 avec BOM (lu correctement par le Bloc-notes et
 `Get-Content`), la fin d'un fichier (`>>`) en UTF-8 sans BOM, un tube (`|`, PowerShell) dans la
 page de codes de la console, ou la page ANSI sans console (PowerShell par WinRM).
@@ -288,8 +288,9 @@ start "" "C:\Jeux\MonJeu\game.exe"
 ```
 
 `SuperResScaler.exe --help` affiche toutes les options, `--list-modes [n]` les modes
-d'affichage disponibles (comme `SetResolution LIST`). Codes de sortie : `0` OK,
-`2` fenêtre introuvable, `3` échec du démarrage.
+d'affichage disponibles (comme `SetResolution LIST`), `--version` une seule ligne
+(`SuperResScaler 0.4.7 (64-bit)`), sans rien démarrer ni écrire. Codes de sortie : `0` OK,
+`1` option inconnue ou invalide, `2` fenêtre introuvable, `3` échec du démarrage.
 
 > Ne lancez pas en même temps l'interface et le mode ligne de commande : les deux
 > utiliseraient les mêmes raccourcis.

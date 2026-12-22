@@ -55,7 +55,8 @@ Légende : ✅ fait et vérifié · 🔄 en cours · ⏳ à faire · ⚠️ fait
 | 44 | 24/11 | 1024x384 et 512x384 à 60 Hz sont-ils dans les modes par défaut de l'écran virtuel ? Puis : les ajouter | ✅ ils n'y étaient qu'à 57,5 Hz ; ajoutés juste après (1024x384@60, 512x384@60) dans `CabinetModes`, utilisés à la création d'un `vdd_settings.xml` et par « Modes des bornes » ; carte et README mis à jour ; 223 tests ; commité et poussé le 24/11 |
 | 45 | 24/11 | Faire une release 0.4.5 et demander à Image borne de la déployer | ⚠️ 0.4.5 (`76f9e22` + numéro de version) : `--virtual-modes` juste en session 0 et accents de la sortie redirigée, 512x384 et 1024x384 à 60 Hz dans les modes par défaut ; exe dépendant de .NET 8 + `Shaders/`, 7,4 Mo ; 223 tests, auto-test sur une copie (normal, 1809 simulé, plein écran) ; déploiement demandé à Image borne |
 | 46 | 24/11 | Pourquoi une ligne vide en tête du fichier ? Puis : la retirer | ⚠️ elle sert dans une console (cmd n'attend pas un exe fenêtré et réaffiche son invite avant le texte), pas dans un fichier ou un tube : retirée des sorties redirigées, gardée pour la console ; `> fichier` commence par le BOM puis « Modes de … » ; 223 tests ; pas dans la 0.4.5 ; commité et poussé le 24/11 |
-| 47 | 24/11 | Faire une release 0.4.6 et demander à Image borne de la déployer | ⚠️ 0.4.6 (`6485c67` + numéro de version) : comme la 0.4.5, sans la ligne vide en tête des sorties redirigées ; exe dépendant de .NET 8 + `Shaders/`, 7,4 Mo ; 223 tests, auto-test sur une copie (normal, 1809 simulé, plein écran) ; à poser à la place de la 0.4.5 si elle ne l'est pas encore ; déploiement demandé à Image borne |
+| 47 | 24/11 | Faire une release 0.4.6 et demander à Image borne de la déployer | ⚠️ posée sur Racecab2 (« started on .NET 8.0.30 », accents et état en session 0 vérifiés par WinRM), Racecab1 à suivre ; 0.4.6 (`6485c67` + numéro de version) : comme la 0.4.5, sans la ligne vide en tête des sorties redirigées ; exe dépendant de .NET 8 + `Shaders/`, 7,4 Mo ; 223 tests, auto-test sur une copie (normal, 1809 simulé, plein écran) ; à poser à la place de la 0.4.5 si elle ne l'est pas encore ; `57a5d93` |
+| 48 | 22/12 | Publier une release sur GitHub, pour que le script de mise à jour de l'image des bornes la trouve | 🔄 0.4.7 : option `--version` (une ligne, code 0, rien n'est démarré ni écrit) ; numéro de version commité avant la compilation, pour que le nom de l'archive, le tag et l'exe désignent le même commit ; 224 tests |
 
 ## Releases
 
@@ -418,3 +419,17 @@ dossier déplié du même nom) et son `RELEASE.txt` annonce « rien à installer
 - Dans la session du joueur, la ligne d'état est juste : « Actif : VDD by MTT (virtuel) — 1920x1080 (principal) —
   Écran 7 ».
 - La pose de la 0.4.5 attend une pause entre deux séries d'essais (campagne windowsloader en cours sur les deux bornes).
+
+### 0.4.6 sur Racecab2 (24/11)
+- Posée par Image borne avec l'accord du propriétaire, entre deux séries d'essais, dans `C:\Racecab\Utils\superres` :
+  exe 0.4.6+6485c67 (SHA-256 vérifié), 9 shaders (MD5), `settings.json` inchangé. 0.4.4 sauvegardée dans
+  `C:\Racecab\_sauvegardes\superres-0.4.4-avant-0.4.6-20261124` ; la 0.4.5 n'a jamais été posée.
+- L'ancienne arrêtée par son PID, la nouvelle relancée sans argument dans la session du joueur par le banc.
+  « SuperResScaler 0.4.6.0 started on .NET 8.0.30, Windows 10.0.17763.0 » à 16:29:55.
+- Contrôle par WinRM (session 0), `--virtual-modes` redirigé par `Start-Process -RedirectStandardOutput`, relu par
+  `Get-Content` de Windows PowerShell 5.1 : première ligne « Modes de … » (plus de ligne vide), 12 modes dont
+  1024x384@57.5 et 1024x384@60, « Écran virtuel : Créé et sans erreur ; lancé depuis la session 0 … » ; accents justes.
+- Pas encore vérifié : l'image sur le tube après la relance (le propriétaire regardera).
+- Sous la 0.4.4, avant la pose : en 1024x384 à 60 Hz (mode ajouté par `--virtual-add`), FnF et Batman tournent à
+  59,8-59,9 images/s, contre 57,5 à 57,5 Hz.
+- Racecab1 : 0.4.6 et 1024x384@60 après sa série d'essais en cours.

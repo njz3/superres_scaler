@@ -79,12 +79,14 @@ internal sealed partial class CommandLineOptions
           --virtual-remove <mode>    retire un mode
 
         Diagnostic :
+          --version                  une ligne : SuperResScaler <version> (64-bit)
           --list-modes [n]           liste les modes d'affichage (de l'écran n, sinon de tous)
           --selftest <dossier>       rend une mire avec chaque shader et écrit des PNG + un rapport
           --selftest-overlay         ajoute un test de l'overlay plein écran (~2 s)
         """;
 
     public bool Help { get; private set; }
+    public bool Version { get; private set; }
     public bool Tray { get; private set; }
     public string? SelfTestDirectory { get; private set; }
     public bool SelfTestOverlay { get; private set; }
@@ -161,6 +163,7 @@ internal sealed partial class CommandLineOptions
             switch (arg.ToLowerInvariant())
             {
                 case "-h": case "--help": case "/?": o.Help = true; break;
+                case "--version": o.Version = true; break;
                 case "--tray": o.Tray = true; break;
                 case "--selftest": o.SelfTestDirectory = Value(); break;
                 case "--selftest-overlay": o.SelfTestOverlay = true; break;
